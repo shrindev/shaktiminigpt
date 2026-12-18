@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import threading
+import webbrowser
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -347,12 +349,16 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=7860)
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"])
+    parser.add_argument("--open-browser", action="store_true", help="Open browser once server is ready")
     args = parser.parse_args()
 
     model, tokenizer, cfg, device, stage = load_engine(args.checkpoint, args.tokenizer, args.device)
     handler = make_handler(model, tokenizer, cfg, device, stage)
     server = ThreadingHTTPServer((args.host, args.port), handler)
-    print(f"Shakti Mini GPT Web UI running at http://{args.host}:{args.port} (config={cfg.name}, stage={stage})")
+    url = f"http://{args.host}:{args.port}"
+    print(f"Shakti Mini GPT Web UI running at {url} (config={cfg.name}, stage={stage})", flush=True)
+    if args.open_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

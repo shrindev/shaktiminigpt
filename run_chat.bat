@@ -2,6 +2,47 @@
 title Shakti Mini GPT - Offline Local Chat
 cd /d "%~dp0"
 
+set PY_CMD=python
+where python >nul 2>nul
+if errorlevel 1 (
+    where py >nul 2>nul
+    if errorlevel 1 (
+        echo [ERROR] Python is not installed or not in PATH.
+        echo Please install Python 3.10+ from https://www.python.org/downloads/
+        pause
+        exit /b 1
+    )
+    set PY_CMD=py
+)
+
+if not exist ".venv\Scripts\python.exe" (
+    echo Creating local virtual environment ^(.venv^)...
+    %PY_CMD% -m venv .venv
+    if errorlevel 1 (
+        echo [ERROR] Failed to create virtual environment.
+        pause
+        exit /b 1
+    )
+)
+
+set VENV_PY=.venv\Scripts\python.exe
+
+"%VENV_PY%" -c "import torch, numpy" >nul 2>nul
+if errorlevel 1 (
+    echo.
+    echo First-time setup: installing light CPU PyTorch ^(~180 MB^)...
+    echo Please wait 1-3 minutes. Next time it will open in 2 seconds!
+    echo.
+    "%VENV_PY%" -m pip install --upgrade pip
+    "%VENV_PY%" -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+    "%VENV_PY%" -m pip install numpy
+    if errorlevel 1 (
+        echo [ERROR] Could not install PyTorch. Check your internet connection and try again.
+        pause
+        exit /b 1
+    )
+)
+
 set CHECKPOINT=checkpoints\dpo_v1_25m.pt
 if not exist "%CHECKPOINT%" set CHECKPOINT=checkpoints\dpo_mini.pt
 
@@ -14,7 +55,8 @@ echo   Checkpoint: %CHECKPOINT%
 echo   Tokenizer : %TOKENIZER%
 echo   URL       : http://127.0.0.1:7860
 echo ==================================================
+echo Starting server... Browser will open automatically once ready!
+echo.
 
-start "" http://127.0.0.1:7860
-python inference\web_app.py --checkpoint "%CHECKPOINT%" --tokenizer "%TOKENIZER%" --host 127.0.0.1 --port 7860
+"%VENV_PY%" inference\web_app.py --checkpoint "%CHECKPOINT%" --tokenizer "%TOKENIZER%" --host 127.0.0.1 --port 7860 --open-browser
 pause
