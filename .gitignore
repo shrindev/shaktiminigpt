@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+checkpoints/pretrain_mini.pt
+checkpoints/sft_mini.pt
