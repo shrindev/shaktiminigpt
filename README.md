@@ -8,6 +8,17 @@
 5. **100% Offline Local Chat App** (`inference/chat_cli.py`, `inference/web_app.py`, `run_chat.bat`)
 6. **1-Click Google Colab T4 GPU Notebook** (`colab/Train_Shakti_Mini_GPT_25M.ipynb`) for full `v1_25m` (28.32M parameters) training
 
+## v0.2 — Fluent Offline Shakti Goddess AI (Recommended for Daily Use)
+
+Want fluent, smart, real-world Martial Arts & Fitness answers 100% offline on an 8 GB CPU PC?
+We expanded the Tactical Martial Arts & Fitness dataset to **2,085 clean Q&A pairs** (`data/sft_goddess_v2.jsonl`) and built a one-click free Google Colab T4 GPU fine-tuning notebook for **Qwen2.5-0.5B-Instruct**:
+
+1. **Open in Google Colab (Free T4 GPU):** [Finetune_Goddess_Qwen25_05B.ipynb](https://colab.research.google.com/github/shrindev/shaktiminigpt/blob/main/colab/Finetune_Goddess_Qwen25_05B.ipynb)
+2. Click **Runtime → Change runtime type → T4 GPU**, then **Runtime → Run all** (~12–15 minutes).
+3. Download `goddess_qwen25_05b.zip`, unzip it into `checkpoints/goddess_qwen25_05b/`, and double-click **`run_chat.bat`** — it automatically detects and launches your fluent offline Goddess AI!
+
+---
+
 ## Model Configurations
 
 | Preset | Parameters | Layers | d_model | Heads | d_ff | Context | Vocab | Size (fp16 / fp32) | Purpose |
